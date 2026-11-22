@@ -4,6 +4,7 @@ export default getRequestConfig(async () => {
   const locale = 'en';
 
   const messages = {
+    auth: (await import(`../messages/${locale}/auth.json`)).default,
     common: (await import(`../messages/${locale}/common.json`)).default,
   };
 
