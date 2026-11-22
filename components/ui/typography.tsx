@@ -8,8 +8,8 @@ const typographyVariants = cva('', {
   variants: {
     variant: {
       default: 'text-base leading-normal',
-      h1: 'scroll-m-20 text-5xl leading-[1.2] font-extrabold tracking-tight',
-      h2: 'scroll-m-20 text-4xl font-extrabold tracking-tight text-balance',
+      h1: 'scroll-m-20 text-5xl leading-[1.2] font-bold tracking-tight',
+      h2: 'scroll-m-20 text-4xl font-bold tracking-tight text-balance',
       h3: 'scroll-m-20 text-3xl font-semibold tracking-tight',
       h4: 'scroll-m-20 text-2xl font-semibold tracking-tight',
       h5: 'scroll-m-20 text-xl font-semibold tracking-tight',
