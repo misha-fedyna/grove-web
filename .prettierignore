@@ -1,0 +1,11 @@
+dist/
+node_modules/
+.next/
+.turbo/
+.yarn/
+coverage/
+yarn.lock
+clients/
+next-env.d.ts
+*.tsbuildinfo
+components/ui/
