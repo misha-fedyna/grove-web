@@ -7,34 +7,31 @@ import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Typography } from '@/components/ui/typography';
 
+import AuthHeader from './AuthHeader';
+
 export default function LoginForm() {
-  const t = useTranslations('auth.loginForm');
+  const t = useTranslations('auth');
 
   return (
     <form>
       <FieldGroup>
-        <div className="mb-4">
-          <Typography variant="h1" className="text-2xl text-primary">
-            {t('headline')}
-          </Typography>
-          <Typography variant="muted">{t('description')}</Typography>
-        </div>
+        <AuthHeader title={t('logIn.headline')} description={t('logIn.description')} />
         <Field>
-          <FieldLabel htmlFor="email">{t('emailLabel')}</FieldLabel>
+          <FieldLabel htmlFor="email">{t('fields.email')}</FieldLabel>
           <Input
             id="email"
             type="email"
             name="email"
             autoComplete="email"
-            placeholder={t('emailPlaceholder')}
+            placeholder={t('fields.emailPlaceholder')}
             required
           />
         </Field>
         <Field>
           <div className="flex justify-between">
-            <FieldLabel htmlFor="password">{t('passwordLabel')}</FieldLabel>
+            <FieldLabel htmlFor="password">{t('fields.password')}</FieldLabel>
             <Button variant="link" size="xs" asChild>
-              <Link href="#">{t('forgotPassword')}</Link>
+              <Link href="#">{t('logIn.forgotPassword')}</Link>
             </Button>
           </div>
           <Input id="password" type="password" name="password" autoComplete="current-password" required />
@@ -42,11 +39,11 @@ export default function LoginForm() {
         <Field orientation="horizontal">
           <Checkbox id="remember" name="remember" />
           <FieldLabel htmlFor="remember" className="font-normal text-muted-foreground">
-            {t('keepSignin')}
+            {t('logIn.rememberMe')}
           </FieldLabel>
         </Field>
         <Button size="xl" type="submit">
-          {t('submit')}
+          {t('logIn.submit')}
         </Button>
         <Typography className="text-center" variant="subtle">
           {t('security')}
