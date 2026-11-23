@@ -22,6 +22,7 @@ export default function LoginForm() {
             id="email"
             type="email"
             name="email"
+            inputSize="lg"
             autoComplete="email"
             placeholder={t('fields.emailPlaceholder')}
             required
@@ -34,7 +35,14 @@ export default function LoginForm() {
               <Link href="#">{t('logIn.forgotPassword')}</Link>
             </Button>
           </div>
-          <Input id="password" type="password" name="password" autoComplete="current-password" required />
+          <Input
+            id="password"
+            type="password"
+            name="password"
+            autoComplete="current-password"
+            required
+            inputSize="lg"
+          />
         </Field>
         <Field orientation="horizontal">
           <Checkbox id="remember" name="remember" />

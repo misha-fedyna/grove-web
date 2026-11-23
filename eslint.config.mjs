@@ -13,6 +13,17 @@ const eslintConfig = defineConfig([
       import: importPlugin,
     },
     rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['../*'],
+              message: 'Use the @/ alias instead of parent relative imports.',
+            },
+          ],
+        },
+      ],
       'import/order': [
         'error',
         {
