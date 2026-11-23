@@ -1,6 +1,7 @@
 import { ROUTES } from '@/lib/constants';
 
 export const appPaths = {
+  root: ROUTES.ROOT,
   auth: {
     url: ROUTES.AUTH.ROOT,
     children: {

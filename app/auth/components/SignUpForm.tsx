@@ -1,6 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
@@ -10,6 +11,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { PASSWORD_RULES } from '@/lib/constants';
+import { appPaths } from '@/lib/routesConfig';
+import { createClient } from '@/lib/supabase/client';
 
 import AuthHeader from './AuthHeader';
 import PasswordInput from './PasswordInput';
@@ -30,6 +33,7 @@ const bold = (chunks: React.ReactNode) => <strong className="font-semibold text-
 export default function SignUpForm() {
   const t = useTranslations('auth');
   const tValidation = useTranslations('common.validation');
+  const router = useRouter();
   const form = useForm<SignUpValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: { firstName: '', lastName: '', email: '', password: '', terms: false },
@@ -38,8 +42,27 @@ export default function SignUpForm() {
   const { errors } = form.formState;
   const password = useWatch({ control: form.control, name: 'password' });
 
+  const onSubmit = async (values: SignUpValues) => {
+    const supabase = createClient();
+    const { error } = await supabase.auth.signUp({
+      email: values.email,
+      password: values.password,
+      options: {
+        data: { first_name: values.firstName, last_name: values.lastName },
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+
+    if (error) {
+      form.setError('root', { message: t.has(`errors.${error.code}`) ? error.code : 'unknown' });
+      return;
+    }
+
+    router.push(appPaths.root);
+  };
+
   return (
-    <form noValidate onSubmit={form.handleSubmit(values => console.log(values))}>
+    <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
       <FieldGroup>
         <AuthHeader title={t('signUp.headline')} description={t('signUp.description')} />
         <div className="flex gap-2">
@@ -121,7 +144,8 @@ export default function SignUpForm() {
           </Field>
           <FieldError>{errors.terms?.message && tValidation(errors.terms.message)}</FieldError>
         </Field>
-        <Button size="xl" type="submit">
+        <FieldError>{errors.root?.message && t(`errors.${errors.root.message}`)}</FieldError>
+        <Button size="xl" type="submit" disabled={form.formState.isSubmitting}>
           {t('signUp.submit')}
         </Button>
       </FieldGroup>

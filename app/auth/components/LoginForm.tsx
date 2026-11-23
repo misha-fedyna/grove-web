@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -11,6 +12,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Typography } from '@/components/ui/typography';
+import { appPaths } from '@/lib/routesConfig';
+import { createClient } from '@/lib/supabase/client';
 
 import AuthHeader from './AuthHeader';
 import PasswordInput from './PasswordInput';
@@ -26,6 +29,7 @@ type LogInValues = z.infer<typeof logInSchema>;
 export default function LoginForm() {
   const t = useTranslations('auth');
   const tValidation = useTranslations('common.validation');
+  const router = useRouter();
   const form = useForm<LogInValues>({
     resolver: zodResolver(logInSchema),
     defaultValues: { email: '', password: '', remember: false },
@@ -33,8 +37,23 @@ export default function LoginForm() {
 
   const { errors } = form.formState;
 
+  const onSubmit = async (values: LogInValues) => {
+    const supabase = createClient();
+    const { error } = await supabase.auth.signInWithPassword({
+      email: values.email,
+      password: values.password,
+    });
+
+    if (error) {
+      form.setError('root', { message: t.has(`errors.${error.code}`) ? error.code : 'unknown' });
+      return;
+    }
+
+    router.push(appPaths.root);
+  };
+
   return (
-    <form noValidate onSubmit={form.handleSubmit(values => console.log(values))}>
+    <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
       <FieldGroup>
         <AuthHeader title={t('logIn.headline')} description={t('logIn.description')} />
         <Field data-invalid={!!errors.email}>
@@ -80,7 +99,8 @@ export default function LoginForm() {
             {t('logIn.rememberMe')}
           </FieldLabel>
         </Field>
-        <Button size="xl" type="submit">
+        <FieldError>{errors.root?.message && t(`errors.${errors.root.message}`)}</FieldError>
+        <Button size="xl" type="submit" disabled={form.formState.isSubmitting}>
           {t('logIn.submit')}
         </Button>
         <Typography className="text-center" variant="subtle">
