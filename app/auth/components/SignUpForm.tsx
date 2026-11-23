@@ -1,106 +1,129 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
-import { FieldGroup, Field, FieldLabel } from '@/components/ui/field';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { InputGroup, InputGroupInput, InputGroupAddon, InputGroupButton } from '@/components/ui/input-group';
+import { PASSWORD_RULES } from '@/lib/constants';
 
 import AuthHeader from './AuthHeader';
+import PasswordInput from './PasswordInput';
 import PasswordStrength from './PasswordStrength';
 
 const signUpSchema = z.object({
-  password: z
-    .string()
-    .min(8)
-    .regex(/\d/)
-    .regex(/[^A-Za-z0-9]/)
-    .regex(/[A-Z]/),
+  firstName: z.string().trim().min(1, 'required'),
+  lastName: z.string().trim().min(1, 'required'),
+  email: z.email('invalidEmail'),
+  password: z.string().refine(value => PASSWORD_RULES.every(rule => rule.test(value)), 'weakPassword'),
+  terms: z.boolean().refine(Boolean, 'acceptTerms'),
 });
 
 type SignUpValues = z.infer<typeof signUpSchema>;
 
+const bold = (chunks: React.ReactNode) => <strong className="font-semibold text-foreground">{chunks}</strong>;
+
 export default function SignUpForm() {
   const t = useTranslations('auth');
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const togglePasswordVisibility = () => setIsPasswordVisible(prev => !prev);
+  const tValidation = useTranslations('common.validation');
   const form = useForm<SignUpValues>({
     resolver: zodResolver(signUpSchema),
-    defaultValues: { password: '' },
+    defaultValues: { firstName: '', lastName: '', email: '', password: '', terms: false },
   });
 
+  const { errors } = form.formState;
   const password = useWatch({ control: form.control, name: 'password' });
 
   return (
-    <form onSubmit={form.handleSubmit(values => console.log(values))}>
+    <form noValidate onSubmit={form.handleSubmit(values => console.log(values))}>
       <FieldGroup>
         <AuthHeader title={t('signUp.headline')} description={t('signUp.description')} />
         <div className="flex gap-2">
-          <Field>
+          <Field data-invalid={!!errors.firstName}>
             <FieldLabel htmlFor="firstName">{t('fields.firstName')}</FieldLabel>
             <Input
               id="firstName"
               type="text"
-              name="firstName"
               inputSize="lg"
               autoComplete="given-name"
-              placeholder={t('fields.firstName')}
+              placeholder={t('fields.firstNamePlaceholder')}
               required
+              aria-invalid={!!errors.firstName}
+              {...form.register('firstName')}
             />
+            <FieldError>{errors.firstName?.message && tValidation(errors.firstName.message)}</FieldError>
           </Field>
-          <Field>
+          <Field data-invalid={!!errors.lastName}>
             <FieldLabel htmlFor="lastName">{t('fields.lastName')}</FieldLabel>
             <Input
               id="lastName"
               type="text"
-              name="lastName"
               inputSize="lg"
               autoComplete="family-name"
-              placeholder={t('fields.lastName')}
+              placeholder={t('fields.lastNamePlaceholder')}
               required
+              aria-invalid={!!errors.lastName}
+              {...form.register('lastName')}
             />
+            <FieldError>{errors.lastName?.message && tValidation(errors.lastName.message)}</FieldError>
           </Field>
         </div>
-        <Field>
+        <Field data-invalid={!!errors.email}>
           <FieldLabel htmlFor="email">{t('fields.email')}</FieldLabel>
           <Input
             id="email"
             type="email"
-            name="email"
             inputSize="lg"
             autoComplete="email"
             placeholder={t('fields.emailPlaceholder')}
             required
+            aria-invalid={!!errors.email}
+            {...form.register('email')}
           />
+          <FieldError>{errors.email?.message && tValidation(errors.email.message)}</FieldError>
         </Field>
-        <Field>
+        <Field data-invalid={!!errors.password}>
           <FieldLabel htmlFor="password">{t('fields.password')}</FieldLabel>
-          <InputGroup inputSize="lg">
-            <InputGroupInput
-              id="password"
-              type={isPasswordVisible ? 'text' : 'password'}
-              autoComplete="new-password"
-              placeholder={t('fields.passwordPlaceholder')}
-              {...form.register('password')}
-            />
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton
-                size="icon-xs"
-                onClick={togglePasswordVisibility}
-                aria-label={isPasswordVisible ? t('fields.hidePassword') : t('fields.showPassword')}
-              >
-                {isPasswordVisible ? <EyeOffIcon /> : <EyeIcon />}
-              </InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
+          <PasswordInput
+            id="password"
+            inputSize="lg"
+            autoComplete="new-password"
+            placeholder={t('fields.passwordPlaceholder')}
+            aria-invalid={!!errors.password}
+            {...form.register('password')}
+          />
 
           <PasswordStrength password={password} />
+          <FieldError>{errors.password?.message && tValidation(errors.password.message)}</FieldError>
         </Field>
+        <Field data-invalid={!!errors.terms}>
+          <Field orientation="horizontal">
+            <Controller
+              control={form.control}
+              name="terms"
+              render={({ field }) => (
+                <Checkbox
+                  id="terms"
+                  name={field.name}
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                  aria-invalid={!!errors.terms}
+                />
+              )}
+            />
+            <FieldLabel htmlFor="terms" className="block font-normal text-muted-foreground">
+              {t.rich('signUp.agreeToTerms', { terms: bold, privacy: bold })}
+            </FieldLabel>
+          </Field>
+          <FieldError>{errors.terms?.message && tValidation(errors.terms.message)}</FieldError>
+        </Field>
+        <Button size="xl" type="submit">
+          {t('signUp.submit')}
+        </Button>
       </FieldGroup>
     </form>
   );

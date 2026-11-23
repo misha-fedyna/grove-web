@@ -1,1 +1,8 @@
-{}
+{
+  "validation": {
+    "required": "This field is required",
+    "invalidEmail": "Enter a valid email address",
+    "weakPassword": "Password doesn't meet all the requirements",
+    "acceptTerms": "You need to accept the terms to continue"
+  }
+}
