@@ -49,7 +49,7 @@ export default function LoginForm() {
       return;
     }
 
-    router.push(appPaths.root);
+    router.push(appPaths.dashboard);
   };
 
   return (
