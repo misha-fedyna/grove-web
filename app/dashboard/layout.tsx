@@ -4,9 +4,9 @@ import type { PropsWithChildren } from 'react';
 
 export default function DashboardLayout({ children }: PropsWithChildren) {
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="flex min-h-svh">
       <AppSidebar />
-      <main className="flex-1">{children}</main>
+      <main className="min-w-0 flex-1 px-4 pb-8 sm:px-6 lg:px-10">{children}</main>
     </div>
   );
 }

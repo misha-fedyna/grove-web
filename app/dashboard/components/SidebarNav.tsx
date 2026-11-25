@@ -2,7 +2,7 @@
 
 import { LayoutDashboard, Settings } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Fragment } from 'react/jsx-runtime';
+import { Fragment } from 'react';
 
 import { Separator } from '@/components/ui/separator';
 import { appPaths } from '@/lib/routesConfig';
