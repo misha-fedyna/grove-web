@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono, Inter } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 
+import { Providers } from '@/components/providers';
 import { cn } from '@/lib/utils';
 import './globals.css';
 
@@ -32,7 +33,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn('font-sans', inter.variable)}>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <Providers>{children}</Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -1,17 +1,16 @@
+'use client';
+
 import { Typography } from '@/components/ui/typography';
-import { createClient } from '@/lib/supabase/server';
+import { useMe } from '@/hooks/useMe';
 
 import LogoutButton from './components/LogoutButton';
 
-export default async function DashboardPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+export default function DashboardPage() {
+  const { data } = useMe();
 
   return (
     <div>
-      <Typography>{user?.email}</Typography>
+      <Typography>{data?.fullName}</Typography>
       <LogoutButton />
     </div>
   );
