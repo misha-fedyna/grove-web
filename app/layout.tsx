@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 
 import { Providers } from '@/components/providers';
 import { cn } from '@/lib/utils';
+
 import './globals.css';
 
 import type { Metadata } from 'next';

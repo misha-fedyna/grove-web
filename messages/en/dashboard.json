@@ -1,3 +1,7 @@
 {
-  "logOut": "Log out"
+  "logOut": "Log out",
+  "nav": {
+    "overview": "Overview",
+    "settings": "Settings"
+  }
 }
