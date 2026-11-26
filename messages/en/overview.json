@@ -1,9 +1,5 @@
 {
   "logOut": "Log out",
-  "nav": {
-    "overview": "Overview",
-    "settings": "Settings"
-  },
   "greeting": {
     "morning": "Good morning, {name} 👋",
     "afternoon": "Good afternoon, {name} 👋",

@@ -4,5 +4,11 @@
     "invalidEmail": "Enter a valid email address",
     "weakPassword": "Password doesn't meet all the requirements",
     "acceptTerms": "You need to accept the terms to continue"
+  },
+  "navigation": {
+    "overview": "Overview",
+    "settings": "Settings",
+    "more": "More",
+    "mobileNav": "Main navigation"
   }
 }
