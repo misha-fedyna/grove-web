@@ -10,11 +10,11 @@ import { appPaths } from '@/lib/routesConfig';
 import { SidebarNavItem } from './SidebarNavItem';
 
 export function SidebarNav() {
-  const t = useTranslations('dashboard.nav');
+  const t = useTranslations('overview.nav');
 
   const navItems = [
     {
-      href: appPaths.dashboard,
+      href: appPaths.overview,
       icon: LayoutDashboard,
       labelKey: 'overview',
     },

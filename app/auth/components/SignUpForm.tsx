@@ -58,7 +58,7 @@ export default function SignUpForm() {
       return;
     }
 
-    router.push(appPaths.dashboard);
+    router.push(appPaths.overview);
   };
 
   return (

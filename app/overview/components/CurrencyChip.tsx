@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useCurrentRate } from '@/hooks/useCurrentRate';
 
 export default function CurrencyChip() {
-  const t = useTranslations('dashboard.currencyChip');
+  const t = useTranslations('overview.currencyChip');
   const format = useFormatter();
   const { data, isPending, isError } = useCurrentRate();
 

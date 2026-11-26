@@ -10,7 +10,7 @@ import { appPaths } from '@/lib/routesConfig';
 import { createClient } from '@/lib/supabase/client';
 
 export default function LogoutButton({ className }: { className?: string }) {
-  const t = useTranslations('dashboard');
+  const t = useTranslations('overview');
   const router = useRouter();
   const queryClient = useQueryClient();
 

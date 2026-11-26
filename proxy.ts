@@ -24,7 +24,7 @@ export async function proxy(request: NextRequest) {
   }
 
   if (route.path === appPaths.auth.url && user) {
-    return redirectTo(appPaths.dashboard, request, response);
+    return redirectTo(appPaths.overview, request, response);
   }
 
   return response;

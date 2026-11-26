@@ -7,7 +7,7 @@ interface RouteConfig {
 
 export const appPaths = {
   root: ROUTES.ROOT,
-  dashboard: ROUTES.DASHBOARD,
+  overview: ROUTES.OVERVIEW,
   auth: {
     url: ROUTES.AUTH.ROOT,
     children: {
@@ -23,7 +23,7 @@ export const allRoutes: RouteConfig[] = [
     publicRoute: true,
   },
   {
-    path: appPaths.dashboard,
+    path: appPaths.overview,
     publicRoute: false,
   },
 ];

@@ -12,9 +12,9 @@ function getGreetingKey(hour: number) {
   return 'evening';
 }
 
-export default function DashboardPage() {
+export default function OverviewPage() {
   const { data, isPending } = useMe();
-  const t = useTranslations('dashboard.overview');
+  const t = useTranslations('overview');
   const format = useFormatter();
   const now = new Date();
 

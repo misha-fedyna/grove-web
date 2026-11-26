@@ -4,14 +4,12 @@
     "overview": "Overview",
     "settings": "Settings"
   },
-  "overview": {
-    "greeting": {
-      "morning": "Good morning, {name} 👋",
-      "afternoon": "Good afternoon, {name} 👋",
-      "evening": "Good evening, {name} 👋"
-    },
-    "subtitle": "Your financial plan as of {date}"
+  "greeting": {
+    "morning": "Good morning, {name} 👋",
+    "afternoon": "Good afternoon, {name} 👋",
+    "evening": "Good evening, {name} 👋"
   },
+  "subtitle": "Your financial plan as of {date}",
   "currencyChip": {
     "currency": "₴ UAH",
     "nbuRate": "$1 = {rate}",
