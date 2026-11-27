@@ -29,3 +29,5 @@ export const navItems: NavItem[] = [
 ];
 
 export const tabbarItems = navItems.filter(item => item.inTabbar);
+
+export const moreItems = navItems.filter(item => !item.inTabbar);

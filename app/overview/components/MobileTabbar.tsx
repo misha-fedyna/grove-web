@@ -6,8 +6,12 @@ import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
+import { Drawer, DrawerContent, DrawerTrigger } from '@/components/ui/drawer';
 import { tabbarItems } from '@/lib/navItems';
 import { cn } from '@/lib/utils';
+
+import { SidebarNav } from './SidebarNav';
+import UserCard from './UserCard';
 
 const tabClassName =
   'h-full flex-col gap-1 rounded-none text-xs text-muted-foreground hover:bg-transparent hover:text-muted-foreground';
@@ -38,10 +42,18 @@ export default function MobileTabbar() {
             </Button>
           );
         })}
-        <Button variant="ghost" className={tabClassName}>
-          <Menu className="size-5.5" strokeWidth={1.8} />
-          {t('more')}
-        </Button>
+        <Drawer>
+          <DrawerTrigger asChild>
+            <Button variant="ghost" className={tabClassName}>
+              <Menu className="size-5.5" strokeWidth={1.8} />
+              {t('more')}
+            </Button>
+          </DrawerTrigger>
+          <DrawerContent className="gap-3 bg-grove-forest px-3 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]">
+            <SidebarNav variant="more" />
+            <UserCard />
+          </DrawerContent>
+        </Drawer>
       </div>
     </nav>
   );
