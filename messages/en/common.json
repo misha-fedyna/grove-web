@@ -15,7 +15,7 @@
   "logOut": "Log out",
   "currencyChip": {
     "currency": "₴ UAH",
-    "nbuRate": "$1 = {rate}",
+    "nbuRate": "{unit} = {rate}",
     "nbuRateHint": "Official NBU rate on {date}"
   }
 }

@@ -7,6 +7,7 @@ export { CancelablePromise, CancelError } from './core/CancelablePromise';
 export { OpenAPI } from './core/OpenAPI';
 export type { OpenAPIConfig } from './core/OpenAPI';
 
+export { Currency } from './models/Currency';
 export type { ExchangeRateResponse } from './models/ExchangeRateResponse';
 export type { ProfileResponse } from './models/ProfileResponse';
 

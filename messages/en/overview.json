@@ -5,10 +5,5 @@
     "afternoon": "Good afternoon, {name} 👋",
     "evening": "Good evening, {name} 👋"
   },
-  "subtitle": "Your financial plan as of {date}",
-  "currencyChip": {
-    "currency": "₴ UAH",
-    "nbuRate": "$1 = {rate}",
-    "nbuRateHint": "Official NBU rate on {date}"
-  }
+  "subtitle": "Your financial plan as of {date}"
 }

@@ -11,7 +11,7 @@ export class RatesService {
      * @returns ExchangeRateResponse
      * @throws ApiError
      */
-    public static getCurrentRate(): CancelablePromise<ExchangeRateResponse> {
+    public static getCurrentRate(): CancelablePromise<Array<ExchangeRateResponse>> {
         return __request(OpenAPI, {
             method: 'GET',
             url: '/rates/current',
