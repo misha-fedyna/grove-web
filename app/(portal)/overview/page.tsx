@@ -2,9 +2,8 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 
+import PageHeader from '@/app/(portal)/components/PageHeader';
 import { useMe } from '@/hooks/useMe';
-
-import PageHeader from './components/PageHeader';
 
 function getGreetingKey(hour: number) {
   if (hour >= 5 && hour < 12) return 'morning';
