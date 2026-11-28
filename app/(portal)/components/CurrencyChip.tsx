@@ -3,12 +3,15 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import { Fragment } from 'react';
 
+import { Currency } from '@/clients';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useCurrentRate } from '@/hooks/useCurrentRate';
+import { useFormatMoney } from '@/hooks/useFormatMoney';
 
 export default function CurrencyChip() {
   const t = useTranslations('common.currencyChip');
   const format = useFormatter();
+  const formatMoney = useFormatMoney();
   const { data, isPending, isError } = useCurrentRate();
 
   const rateDate = data?.[0]?.date;
@@ -33,18 +36,8 @@ export default function CurrencyChip() {
                 {index > 0 && <span aria-hidden className="size-0.75 rounded-full bg-muted-foreground" />}
                 <span className="text-muted-foreground">
                   {t('nbuRate', {
-                    unit: format.number(1, {
-                      style: 'currency',
-                      currency: item.currency,
-                      currencyDisplay: 'narrowSymbol',
-                      maximumFractionDigits: 0,
-                    }),
-                    rate: format.number(item.rate, {
-                      style: 'currency',
-                      currency: 'UAH',
-                      currencyDisplay: 'narrowSymbol',
-                      maximumFractionDigits: 2,
-                    }),
+                    unit: formatMoney(1, item.currency, { maximumFractionDigits: 0 }),
+                    rate: formatMoney(item.rate, Currency.UAH, { maximumFractionDigits: 2 }),
                   })}
                 </span>
               </Fragment>

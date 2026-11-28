@@ -1,0 +1,46 @@
+{
+  "header": {
+    "title": "Assets",
+    "subtitle": "Your cards, cash, savings, investments and property",
+    "addAsset": "Add asset"
+  },
+  "emptyState": {
+    "title": "No assets yet",
+    "subtitle": "Add your cards, cash, savings, investments and property to see what you own in one place.",
+    "buttonText": "Add your first asset"
+  },
+  "dialog": {
+    "addTitle": "Add asset",
+    "editTitle": "Edit asset",
+    "addHint": "You can change the balance any time.",
+    "editHint": "Update the balance or details of this asset.",
+    "add": "Add asset",
+    "save": "Save changes",
+    "fields": {
+      "type": "Type",
+      "kind": "Kind",
+      "name": "Name",
+      "namePlaceholder": "e.g. Monobank Black",
+      "balance": "Current balance"
+    },
+    "error": "Something went wrong. Please try again.",
+    "categories": {
+      "CASH": "Cash & cards",
+      "SAVINGS": "Savings",
+      "INVESTMENTS": "Investments",
+      "REAL_ESTATE": "Real estate"
+    },
+    "kinds": {
+      "CARD": "Card",
+      "CASH": "Cash",
+      "SAVINGS_ACCOUNT": "Savings account",
+      "TERM_DEPOSIT": "Term deposit",
+      "BROKERAGE": "Brokerage",
+      "BONDS": "Bonds",
+      "CRYPTO": "Crypto",
+      "APARTMENT": "Apartment",
+      "HOUSE": "House",
+      "LAND": "Land"
+    }
+  }
+}
