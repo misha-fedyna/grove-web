@@ -11,7 +11,7 @@ type AuthRedirectLinkProps = {
 
 export default function AuthRedirectLink({ prompt, linkLabel, href }: AuthRedirectLinkProps) {
   return (
-    <div className="absolute top-10 right-10 flex items-center">
+    <div className="order-last mt-6 flex items-center justify-center md:absolute md:top-10 md:right-10 md:mt-0">
       <Typography variant="muted">{prompt}</Typography>
       <Button variant="link" size="sm" asChild>
         <Link href={href}>{linkLabel}</Link>

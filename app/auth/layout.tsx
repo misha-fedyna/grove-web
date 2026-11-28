@@ -11,7 +11,7 @@ export default function AuthLayout({
     <div className="grid min-h-svh lg:grid-cols-2">
       <AuthBrandPanel />
       <main className="relative flex items-center justify-center p-6 md:p-10">
-        <div className="w-full max-w-md">
+        <div className="flex w-full max-w-md flex-col">
           <GroveLogo className="mb-10 justify-center lg:hidden" />
           {children}
         </div>
