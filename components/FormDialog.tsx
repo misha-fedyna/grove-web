@@ -94,7 +94,7 @@ export function FormDialog({
 
   const form = (
     <form onSubmit={handleSubmit} className="flex min-h-0 flex-col">
-      <FieldGroup className="mt-5 min-h-0 overflow-y-auto">{children}</FieldGroup>
+      <FieldGroup className="-mx-1 mt-4 -mb-1 min-h-0 overflow-y-auto p-1">{children}</FieldGroup>
 
       <div className="mt-6 flex shrink-0 flex-wrap gap-2.5 lg:flex-nowrap lg:justify-end">
         {onDelete && (
@@ -117,11 +117,7 @@ export function FormDialog({
             {cancelText ?? t('cancel')}
           </Button>
         )}
-        <Button
-          type="submit"
-          disabled={confirmDisabled || isLoading}
-          className={cn(buttonClassName, 'hover:bg-grove-forest-light')}
-        >
+        <Button type="submit" disabled={confirmDisabled || isLoading} className={buttonClassName}>
           {pendingAction === 'confirm' && <Loader2 className="animate-spin" />}
           {acceptText ?? t('confirm')}
         </Button>

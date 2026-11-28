@@ -6,7 +6,11 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Typography } from '@/components/ui/typography';
 
-export default function EmptyState() {
+interface EmptyStateProps {
+  onAdd: () => void;
+}
+
+export default function EmptyState({ onAdd }: EmptyStateProps) {
   const t = useTranslations('assets');
   return (
     <div className="flex flex-col items-center rounded-2xl border border-border bg-white px-6 py-14 text-center">
@@ -19,7 +23,7 @@ export default function EmptyState() {
       <Typography variant="muted" className="mt-1.5 max-w-90 leading-normal">
         {t('emptyState.subtitle')}
       </Typography>
-      <Button className="mt-5 h-8.5 gap-2 rounded-lg px-4 font-semibold hover:bg-grove-forest-light lg:h-9.5">
+      <Button onClick={onAdd} size="action" className="mt-5">
         <Plus />
         {t('emptyState.buttonText')}
       </Button>
