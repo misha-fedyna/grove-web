@@ -7,9 +7,15 @@ export { CancelablePromise, CancelError } from './core/CancelablePromise';
 export { OpenAPI } from './core/OpenAPI';
 export type { OpenAPIConfig } from './core/OpenAPI';
 
+export { AssetCategory } from './models/AssetCategory';
+export { AssetKind } from './models/AssetKind';
+export type { AssetResponse } from './models/AssetResponse';
+export { CreateAssetRequest } from './models/CreateAssetRequest';
 export { Currency } from './models/Currency';
 export type { ExchangeRateResponse } from './models/ExchangeRateResponse';
 export type { ProfileResponse } from './models/ProfileResponse';
+export { UpdateAssetRequest } from './models/UpdateAssetRequest';
 
+export { AssetsService } from './services/AssetsService';
 export { ProfileService } from './services/ProfileService';
 export { RatesService } from './services/RatesService';

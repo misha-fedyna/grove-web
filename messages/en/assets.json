@@ -3,5 +3,10 @@
     "title": "Assets",
     "subtitle": "Your cards, cash, savings, investments and property",
     "addAsset": "Add asset"
+  },
+  "emptyState": {
+    "title": "No assets yet",
+    "subtitle": "Add your cards, cash, savings, investments and property to see what you own in one place.",
+    "buttonText": "Add your first asset"
   }
 }
