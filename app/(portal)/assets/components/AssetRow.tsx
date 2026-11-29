@@ -7,6 +7,7 @@ import type { AssetResponse } from '@/clients';
 import { Button } from '@/components/ui/button';
 import { Typography } from '@/components/ui/typography';
 import { useFormatMoney } from '@/hooks/useFormatMoney';
+import { fromMinorUnits } from '@/lib/money';
 import { cn } from '@/lib/utils';
 
 import type { LucideIcon } from 'lucide-react';
@@ -41,7 +42,7 @@ export default function AssetRow({ asset, icon: Icon, tileClassName, uahAmount, 
       </div>
       <div className="text-right">
         <Typography variant="small" weight="semibold">
-          {formatMoney(asset.balance / 100, asset.currency)}
+          {formatMoney(fromMinorUnits(asset.balance), asset.currency)}
         </Typography>
         {asset.currency !== Currency.UAH && uahAmount !== undefined && (
           <Typography variant="subtle" className="mt-1">

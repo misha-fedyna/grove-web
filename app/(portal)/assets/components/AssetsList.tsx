@@ -8,6 +8,7 @@ import type { AssetResponse } from '@/clients';
 import { Typography } from '@/components/ui/typography';
 import { useFormatMoney } from '@/hooks/useFormatMoney';
 import { useToUah } from '@/hooks/useToUah';
+import { fromMinorUnits } from '@/lib/money';
 
 import AssetRow from './AssetRow';
 
@@ -29,7 +30,7 @@ export default function AssetsList({ assets, onSelect }: AssetsListProps) {
   return (
     <div className="flex flex-col gap-4 lg:gap-5">
       {groups.map(group => {
-        const uahAmounts = group.assets.map(asset => toUah(asset.balance / 100, asset.currency));
+        const uahAmounts = group.assets.map(asset => toUah(fromMinorUnits(asset.balance), asset.currency));
         const hasAllRates = uahAmounts.every(amount => amount !== undefined);
         const total = uahAmounts.reduce<number>((sum, amount) => sum + (amount ?? 0), 0);
 

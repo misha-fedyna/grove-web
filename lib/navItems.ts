@@ -1,4 +1,4 @@
-import { LayoutDashboard, Settings } from 'lucide-react';
+import { CreditCard, LayoutDashboard, Settings } from 'lucide-react';
 import { LucideIcon, Wallet } from 'lucide-react';
 
 import { appPaths } from '@/lib/routesConfig';
@@ -19,6 +19,12 @@ export const navItems: NavItem[] = [
     inTabbar: true,
   },
   { href: appPaths.assets, icon: Wallet, labelKey: 'assets', inTabbar: true },
+  {
+    href: appPaths.debts,
+    icon: CreditCard,
+    labelKey: 'debts',
+    inTabbar: true,
+  },
   {
     href: 'settings',
     icon: Settings,

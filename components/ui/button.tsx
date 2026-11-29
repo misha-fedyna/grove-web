@@ -22,6 +22,10 @@ const buttonVariants = cva(
           "border-grove-forest bg-transparent text-grove-forest hover:bg-grove-mint/40 focus-visible:ring-grove-forest/30 aria-expanded:bg-grove-mint/40",
         "brand-soft":
           "bg-grove-mint text-grove-forest hover:bg-grove-mint-muted aria-expanded:bg-grove-mint-muted",
+        option:
+          "border-border bg-white text-foreground hover:bg-muted aria-pressed:border-grove-growth aria-pressed:bg-grove-growth/10 aria-pressed:text-grove-forest aria-pressed:ring-1 aria-pressed:ring-grove-growth [&_svg]:text-muted-foreground aria-pressed:[&_svg]:text-grove-growth",
+        segment:
+          "rounded-md font-semibold text-muted-foreground hover:text-foreground aria-pressed:bg-white aria-pressed:text-foreground aria-pressed:shadow-xs",
         sand: "bg-grove-sand text-grove-forest hover:bg-[color-mix(in_oklch,var(--grove-sand),var(--grove-forest)_8%)] aria-expanded:bg-grove-sand",
       },
       size: {
@@ -33,6 +37,8 @@ const buttonVariants = cva(
         xl: "h-11 gap-2 px-4 text-base has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
         action: "h-8.5 gap-2 rounded-lg px-4 font-semibold lg:h-9.5",
         row: "h-auto w-full justify-start gap-3 rounded-none px-4 py-3 text-left font-normal sm:gap-3.5 sm:px-5 sm:py-3.5",
+        tile: "h-14 gap-2 rounded-xl px-1 leading-tight whitespace-normal lg:h-18 lg:flex-col lg:gap-1.5 lg:text-center",
+        chip: "h-8.5 rounded-full px-3.5",
         icon: "size-9",
         "icon-xs":
           "size-6 rounded-[min(var(--radius-md),8px)] in-data-[slot=button-group]:rounded-md [&_svg:not([class*='size-'])]:size-3",

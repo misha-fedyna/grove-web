@@ -2,15 +2,15 @@ import { useTranslations } from 'next-intl';
 
 import { ASSET_CATEGORIES } from '@/app/(portal)/assets/categories';
 import type { Allocation } from '@/app/(portal)/assets/categories';
+import AllocationBar from '@/app/(portal)/components/AllocationBar';
+import AllocationLegend from '@/app/(portal)/components/AllocationLegend';
 import { AssetResponse, Currency } from '@/clients';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Typography } from '@/components/ui/typography';
 import { useCurrentRate } from '@/hooks/useCurrentRate';
 import { useFormatMoney } from '@/hooks/useFormatMoney';
 import { useToUah } from '@/hooks/useToUah';
-
-import AllocationBar from './AllocationBar';
-import AllocationLegend from './AllocationLegend';
+import { fromMinorUnits } from '@/lib/money';
 
 interface AssetsSummaryProps {
   assets: AssetResponse[];
@@ -23,7 +23,7 @@ export default function AssetsSummary({ assets }: AssetsSummaryProps) {
   const toUah = useToUah();
 
   const usdRate = rates?.find(item => item.currency === Currency.USD)?.rate;
-  const uahAmounts = assets.map(asset => toUah(asset.balance / 100, asset.currency));
+  const uahAmounts = assets.map(asset => toUah(fromMinorUnits(asset.balance), asset.currency));
   const hasAllRates = uahAmounts.every(amount => amount !== undefined);
   const totalBalance = uahAmounts.reduce<number>((sum, amount) => sum + (amount ?? 0), 0);
 

@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "Debts",
+    "subtitle": "Loans, mortgage, credit cards and money you owe",
+    "addAsset": "Add debt"
+  },
+  "emptyState": {
+    "title": "No debts yet",
+    "subtitle": "Add loans, credit cards, a mortgage or money you owe to see your total debt and monthly payments.",
+    "buttonText": "Add your first debt"
+  },
+  "dialog": {
+    "addTitle": "Add debt",
+    "editTitle": "Edit debt",
+    "addHint": "Enter what you still owe, not the original amount.",
+    "editHint": "Update what you still owe or the payment terms.",
+    "add": "Add debt",
+    "save": "Save changes",
+    "fields": {
+      "type": "Type",
+      "kind": "Kind",
+      "name": "Name",
+      "namePlaceholder": "e.g. Car loan",
+      "balance": "Amount owed",
+      "interestRate": "Yearly rate",
+      "monthlyPayment": "Monthly payment"
+    },
+    "error": "Something went wrong. Please try again.",
+    "categories": {
+      "CREDIT_CARDS": "Credit cards",
+      "LOANS": "Loans",
+      "MORTGAGE": "Mortgage",
+      "PERSONAL": "Personal"
+    },
+    "kinds": {
+      "CREDIT_CARD": "Credit card",
+      "INSTALLMENTS": "Installments",
+      "CONSUMER_LOAN": "Consumer loan",
+      "CAR_LOAN": "Car loan",
+      "STUDENT_LOAN": "Student loan",
+      "MORTGAGE": "Mortgage",
+      "PERSONAL_LOAN": "Personal loan"
+    }
+  }
+}
