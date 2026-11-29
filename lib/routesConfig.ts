@@ -9,6 +9,7 @@ export const appPaths = {
   root: ROUTES.ROOT,
   overview: ROUTES.OVERVIEW,
   assets: ROUTES.ASSETS,
+  debts: ROUTES.DEBTS,
   auth: {
     url: ROUTES.AUTH.ROOT,
     children: {
@@ -29,6 +30,10 @@ export const allRoutes: RouteConfig[] = [
   },
   {
     path: appPaths.assets,
+    publicRoute: false,
+  },
+  {
+    path: appPaths.debts,
     publicRoute: false,
   },
 ];

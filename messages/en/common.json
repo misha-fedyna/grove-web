@@ -9,6 +9,7 @@
   "navigation": {
     "overview": "Overview",
     "assets": "Assets",
+    "debts": "Debts",
     "settings": "Settings",
     "more": "More",
     "mobileNav": "Main navigation"
@@ -23,5 +24,8 @@
     "confirm": "Confirm",
     "cancel": "Cancel",
     "delete": "Delete"
+  },
+  "summary": {
+    "usdEquivalent": "≈ {amount} at today's NBU rate"
   }
 }

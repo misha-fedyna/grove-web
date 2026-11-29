@@ -12,13 +12,6 @@ interface AssetCategoryConfig {
   barClassName: string;
 }
 
-export interface Allocation {
-  category: AssetCategory;
-  barClassName: string;
-  amount: number;
-  share: number;
-}
-
 export const ASSET_CATEGORIES: AssetCategoryConfig[] = [
   {
     category: AssetCategory.CASH,

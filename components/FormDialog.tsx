@@ -130,7 +130,7 @@ export function FormDialog({
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent
           showCloseButton={showCloseButton && !isLoading}
-          className={cn('flex max-h-[90vh] flex-col gap-0 rounded-2xl p-6 sm:max-w-110', contentClassName)}
+          className={cn('flex max-h-[90vh] flex-col gap-0 rounded-2xl p-6 sm:max-w-130', contentClassName)}
         >
           <DialogHeader className="shrink-0 gap-1">
             {title && <DialogTitle className={titleClassName}>{title}</DialogTitle>}

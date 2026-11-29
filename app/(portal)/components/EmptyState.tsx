@@ -1,6 +1,8 @@
 'use client';
 
-import { Plus, Wallet } from 'lucide-react';
+import { cn } from 'cn';
+import { Plus } from 'lucide-react';
+import { LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
@@ -8,14 +10,17 @@ import { Typography } from '@/components/ui/typography';
 
 interface EmptyStateProps {
   onAdd: () => void;
+  tileClassName: string;
+  icon: LucideIcon;
+  namespace: string;
 }
 
-export default function EmptyState({ onAdd }: EmptyStateProps) {
-  const t = useTranslations('assets');
+export default function EmptyState({ onAdd, tileClassName, icon: Icon, namespace }: EmptyStateProps) {
+  const t = useTranslations(namespace);
   return (
     <div className="flex flex-col items-center rounded-2xl border border-border bg-white px-6 py-14 text-center">
-      <div className="grid size-13 place-items-center rounded-2xl bg-grove-growth/10 text-grove-growth">
-        <Wallet />
+      <div className={cn('grid size-13 place-items-center rounded-2xl', tileClassName)}>
+        <Icon />
       </div>
       <Typography variant="h6" className="mt-4.5">
         {t('emptyState.title')}

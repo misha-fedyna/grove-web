@@ -1,0 +1,56 @@
+{
+  "header": {
+    "title": "Debts",
+    "subtitle": "Loans, mortgage, credit cards and money you owe",
+    "addDebt": "Add debt"
+  },
+  "emptyState": {
+    "title": "No debts yet",
+    "subtitle": "Add loans, credit cards, a mortgage or money you owe to see your total debt and monthly payments.",
+    "buttonText": "Add your first debt"
+  },
+  "summary": {
+    "total": "Total debt",
+    "monthlyPayments": "Monthly payments",
+    "averageRate": "Average rate"
+  },
+  "list": {
+    "perMonth": "{amount}/mo",
+    "noPayment": "No fixed payment"
+  },
+  "dialog": {
+    "addTitle": "Add debt",
+    "editTitle": "Edit debt",
+    "addHint": "Enter what you still owe, not the original amount.",
+    "editHint": "Update what you still owe or the payment terms.",
+    "add": "Add debt",
+    "save": "Save changes",
+    "fields": {
+      "type": "Type",
+      "kind": "Kind",
+      "name": "Name",
+      "namePlaceholder": "e.g. Car loan",
+      "balance": "Amount owed",
+      "interestRate": "Yearly rate",
+      "interestRateHint": "Enter the rate per year. If your bank shows a monthly rate, multiply it by 12: 3.1% a month is about 37% a year.",
+      "interestRateHintLabel": "About the interest rate",
+      "monthlyPayment": "Monthly payment"
+    },
+    "error": "Something went wrong. Please try again.",
+    "categories": {
+      "CREDIT_CARDS": "Credit cards",
+      "LOANS": "Loans",
+      "MORTGAGE": "Mortgage",
+      "PERSONAL": "Personal"
+    },
+    "kinds": {
+      "CREDIT_CARD": "Credit card",
+      "INSTALLMENTS": "Installments",
+      "CONSUMER_LOAN": "Consumer loan",
+      "CAR_LOAN": "Car loan",
+      "STUDENT_LOAN": "Student loan",
+      "MORTGAGE": "Mortgage",
+      "PERSONAL_LOAN": "Personal loan"
+    }
+  }
+}
