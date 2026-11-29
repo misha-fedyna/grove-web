@@ -13,12 +13,13 @@ import { Currency, DebtCategory, DebtKind, DebtsService } from '@/clients';
 import type { CreateDebtRequest, DebtResponse, UpdateDebtRequest } from '@/clients';
 import CurrencySwitch from '@/components/CurrencySwitch';
 import { FormDialog, createSubmitHandler } from '@/components/FormDialog';
+import InfoHint from '@/components/InfoHint';
 import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input-group';
 import { entities } from '@/lib/entities';
-import { fromMinorUnits, toMinorUnits } from '@/lib/money';
+import { fromBasisPoints, fromMinorUnits, toBasisPoints, toMinorUnits } from '@/lib/money';
 
 interface DebtDialogProps {
   open: boolean;
@@ -83,7 +84,7 @@ export default function DebtDialog({ open, onClose, debt }: DebtDialogProps) {
             name: debt.name,
             currency: debt.currency,
             balance: fromMinorUnits(debt.balance),
-            interestRate: debt.interestRate == null ? null : fromMinorUnits(debt.interestRate),
+            interestRate: debt.interestRate == null ? null : fromBasisPoints(debt.interestRate),
             monthlyPayment: debt.monthlyPayment == null ? null : fromMinorUnits(debt.monthlyPayment),
           }
         : emptyValues
@@ -116,7 +117,7 @@ export default function DebtDialog({ open, onClose, debt }: DebtDialogProps) {
       kind: values.kind,
       currency: values.currency,
       balance: toMinorUnits(values.balance),
-      interestRate: values.interestRate === null ? null : toMinorUnits(values.interestRate),
+      interestRate: values.interestRate === null ? null : toBasisPoints(values.interestRate),
       monthlyPayment: values.monthlyPayment === null ? null : toMinorUnits(values.monthlyPayment),
     };
     if (debt) {
@@ -228,7 +229,10 @@ export default function DebtDialog({ open, onClose, debt }: DebtDialogProps) {
 
       <div className="grid grid-cols-2 gap-2.5">
         <Field data-invalid={!!errors.interestRate}>
-          <FieldLabel htmlFor="debt-rate">{t('fields.interestRate')}</FieldLabel>
+          <div className="flex items-center gap-1">
+            <FieldLabel htmlFor="debt-rate">{t('fields.interestRate')}</FieldLabel>
+            <InfoHint label={t('fields.interestRateHintLabel')}>{t('fields.interestRateHint')}</InfoHint>
+          </div>
           <InputGroup className="h-10.5 rounded-lg">
             <InputGroupInput
               id="debt-rate"

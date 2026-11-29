@@ -2,12 +2,21 @@
   "header": {
     "title": "Debts",
     "subtitle": "Loans, mortgage, credit cards and money you owe",
-    "addAsset": "Add debt"
+    "addDebt": "Add debt"
   },
   "emptyState": {
     "title": "No debts yet",
     "subtitle": "Add loans, credit cards, a mortgage or money you owe to see your total debt and monthly payments.",
     "buttonText": "Add your first debt"
+  },
+  "summary": {
+    "total": "Total debt",
+    "monthlyPayments": "Monthly payments",
+    "averageRate": "Average rate"
+  },
+  "list": {
+    "perMonth": "{amount}/mo",
+    "noPayment": "No fixed payment"
   },
   "dialog": {
     "addTitle": "Add debt",
@@ -23,6 +32,8 @@
       "namePlaceholder": "e.g. Car loan",
       "balance": "Amount owed",
       "interestRate": "Yearly rate",
+      "interestRateHint": "Enter the rate per year. If your bank shows a monthly rate, multiply it by 12: 3.1% a month is about 37% a year.",
+      "interestRateHintLabel": "About the interest rate",
       "monthlyPayment": "Monthly payment"
     },
     "error": "Something went wrong. Please try again.",

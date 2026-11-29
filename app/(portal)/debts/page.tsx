@@ -6,26 +6,29 @@ import { useState } from 'react';
 
 import EmptyState from '@/app/(portal)/components/EmptyState';
 import PageHeader from '@/app/(portal)/components/PageHeader';
+import type { DebtResponse } from '@/clients';
 import { Button } from '@/components/ui/button';
 import { useDebts } from '@/hooks/useDebts';
 
 import DebtDialog from './components/DebtDialog';
+import DebtsList from './components/DebtsList';
+import DebtsSummary from './components/DebtsSummary';
 
 export default function DebtsPage() {
   const t = useTranslations('debts');
   const { data } = useDebts();
   const [dialogOpen, setDialogOpen] = useState(false);
-  //   const [editingAsset, setEditingAsset] = useState<AssetResponse>();
+  const [editingDebt, setEditingDebt] = useState<DebtResponse>();
 
   const openCreate = () => {
-    // setEditingAsset(undefined);
+    setEditingDebt(undefined);
     setDialogOpen(true);
   };
 
-  //   const openEdit = (asset: AssetResponse) => {
-  //     setEditingAsset(asset);
-  //     setDialogOpen(true);
-  //   };
+  const openEdit = (debt: DebtResponse) => {
+    setEditingDebt(debt);
+    setDialogOpen(true);
+  };
 
   return (
     <>
@@ -35,7 +38,7 @@ export default function DebtsPage() {
         action={
           <Button onClick={openCreate} size="action">
             <Plus />
-            {t('header.addAsset')}
+            {t('header.addDebt')}
           </Button>
         }
       />
@@ -47,7 +50,13 @@ export default function DebtsPage() {
           icon={CreditCard}
         />
       )}
-      <DebtDialog open={dialogOpen} onClose={() => setDialogOpen(false)} />
+      {!!data?.length && (
+        <div className="flex flex-col gap-4 lg:gap-5">
+          <DebtsSummary debts={data} />
+          <DebtsList debts={data} onSelect={openEdit} />
+        </div>
+      )}
+      <DebtDialog open={dialogOpen} onClose={() => setDialogOpen(false)} debt={editingDebt} />
     </>
   );
 }
