@@ -7,16 +7,16 @@ import { useState } from 'react';
 import PageHeader from '@/app/(portal)/components/PageHeader';
 import type { AssetResponse } from '@/clients';
 import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
 import { useAssets } from '@/hooks/useAssets';
 
 import AssetDialog from './components/AssetDialog';
 import AssetsList from './components/AssetsList';
+import AssetsSummary from './components/AssetsSummary';
 import EmptyState from './components/EmptyState';
 
 export default function AssetsPage() {
   const t = useTranslations('assets');
-  const { data, isPending } = useAssets();
+  const { data } = useAssets();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingAsset, setEditingAsset] = useState<AssetResponse>();
 
@@ -42,9 +42,11 @@ export default function AssetsPage() {
           </Button>
         }
       />
-      {isPending && <Skeleton className="h-72 rounded-2xl bg-border" />}
       {data?.length === 0 && <EmptyState onAdd={openCreate} />}
-      {!!data?.length && <AssetsList assets={data} onSelect={openEdit} />}
+      <div className="flex flex-col gap-4 lg:gap-5">
+        {!!data?.length && <AssetsSummary assets={data} />}
+        {!!data?.length && <AssetsList assets={data} onSelect={openEdit} />}
+      </div>
       <AssetDialog open={dialogOpen} onClose={() => setDialogOpen(false)} asset={editingAsset} />
     </>
   );

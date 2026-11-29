@@ -12,6 +12,7 @@
   --color-grove-mint: var(--grove-mint);
   --color-grove-mint-muted: var(--grove-mint-muted);
   --color-grove-growth: var(--grove-growth);
+  --color-grove-clay: var(--grove-clay);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -63,6 +64,7 @@
   --grove-mint: #c9d9cf;
   --grove-mint-muted: #a9c2b4;
   --grove-growth: #3d8061;
+  --grove-clay: #d6b38f;
   --background: #f8f4ee;
   --foreground: #29332e;
   --card: oklch(1 0 0);

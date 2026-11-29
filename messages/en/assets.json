@@ -9,6 +9,10 @@
     "subtitle": "Add your cards, cash, savings, investments and property to see what you own in one place.",
     "buttonText": "Add your first asset"
   },
+  "allocationSection": {
+    "total": "Total assets",
+    "usdEquivalent": "≈ {amount} at today's NBU rate"
+  },
   "dialog": {
     "addTitle": "Add asset",
     "editTitle": "Edit asset",
