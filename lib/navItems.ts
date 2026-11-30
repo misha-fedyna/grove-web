@@ -18,7 +18,12 @@ export const navItems: NavItem[] = [
     labelKey: 'overview',
     inTabbar: true,
   },
-  { href: appPaths.assets, icon: Wallet, labelKey: 'assets', inTabbar: true },
+  {
+    href: appPaths.assets,
+    icon: Wallet,
+    labelKey: 'assets',
+    inTabbar: true,
+  },
   {
     href: appPaths.debts,
     icon: CreditCard,
@@ -29,7 +34,6 @@ export const navItems: NavItem[] = [
     href: 'settings',
     icon: Settings,
     labelKey: 'settings',
-    inTabbar: true,
     separatorBefore: true,
   },
 ];
