@@ -5,5 +5,13 @@
     "afternoon": "Good afternoon, {name} 👋",
     "evening": "Good evening, {name} 👋"
   },
-  "subtitle": "Your financial plan as of {date}"
+  "subtitle": "Your financial plan as of {date}",
+  "welcome": {
+    "title": "Let's see where you stand",
+    "subtitle": "Add what you own and what you owe. Grove will calculate your net worth and show how your money is spread out.",
+    "steps": {
+      "assets": { "title": "Add your assets", "description": "Cards, savings, investments, property" },
+      "debts": { "title": "Add your debts", "description": "Loans, credit cards, mortgage" }
+    }
+  }
 }
