@@ -1,24 +1,18 @@
 'use client';
 
-import { ChevronRight, CreditCard, Wallet } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
+import type { OverviewSection } from '@/app/(portal)/overview/sections';
 import { Typography } from '@/components/ui/typography';
-import { appPaths } from '@/lib/routesConfig';
 import { cn } from '@/lib/utils';
 
-const STEPS = [
-  { key: 'assets', href: appPaths.assets, icon: Wallet, tileClassName: 'bg-grove-growth/10 text-grove-growth' },
-  {
-    key: 'debts',
-    href: appPaths.debts,
-    icon: CreditCard,
-    tileClassName: 'bg-grove-terracotta/15 text-grove-terracotta-dark',
-  },
-] as const;
+interface OverviewWelcomeProps {
+  steps: OverviewSection[];
+}
 
-export default function OverviewWelcome() {
+export default function OverviewWelcome({ steps }: OverviewWelcomeProps) {
   const t = useTranslations('overview.welcome');
 
   return (
@@ -32,7 +26,7 @@ export default function OverviewWelcome() {
         </Typography>
       </div>
       <div className="flex flex-col gap-2.5">
-        {STEPS.map(({ key, href, icon: Icon, tileClassName }) => (
+        {steps.map(({ key, href, icon: Icon, tileClassName }) => (
           <Link
             key={key}
             href={href}

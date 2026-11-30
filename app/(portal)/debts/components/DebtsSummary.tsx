@@ -7,9 +7,10 @@ import { DEBT_CATEGORIES } from '@/app/(portal)/debts/categories';
 import { Currency } from '@/clients';
 import type { DebtResponse } from '@/clients';
 import { Typography } from '@/components/ui/typography';
+import { useBreakdown } from '@/hooks/useBreakdown';
 import { useFormatMoney } from '@/hooks/useFormatMoney';
 import { useToUah } from '@/hooks/useToUah';
-import { buildAllocations, sumAmounts } from '@/lib/allocation';
+import { sumAmounts } from '@/lib/allocation';
 import { fromMinorUnits, fromBasisPoints } from '@/lib/money';
 
 interface DebtsSummaryProps {
@@ -22,12 +23,8 @@ export default function DebtsSummary({ debts }: DebtsSummaryProps) {
   const formatMoney = useFormatMoney();
   const toUah = useToUah();
 
-  const uahAmounts = debts.map(debt => toUah(fromMinorUnits(debt.balance), debt.currency));
-  const total = sumAmounts(uahAmounts);
-  const allocations = buildAllocations(
-    DEBT_CATEGORIES,
-    debts.map((debt, index) => ({ category: debt.category, uahAmount: uahAmounts[index] ?? 0 })),
-    category => t(`dialog.categories.${category}`)
+  const { uahAmounts, total, allocations } = useBreakdown(DEBT_CATEGORIES, debts, category =>
+    t(`dialog.categories.${category}`)
   );
 
   const monthlyPayments = sumAmounts(
