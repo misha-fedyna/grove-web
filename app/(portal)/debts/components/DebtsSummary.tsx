@@ -8,10 +8,8 @@ import { Currency } from '@/clients';
 import type { DebtResponse } from '@/clients';
 import { Typography } from '@/components/ui/typography';
 import { useBreakdown } from '@/hooks/useBreakdown';
+import { useDebtStats } from '@/hooks/useDebtStats';
 import { useFormatMoney } from '@/hooks/useFormatMoney';
-import { useToUah } from '@/hooks/useToUah';
-import { sumAmounts } from '@/lib/allocation';
-import { fromMinorUnits, fromBasisPoints } from '@/lib/money';
 
 interface DebtsSummaryProps {
   debts: DebtResponse[];
@@ -21,26 +19,12 @@ export default function DebtsSummary({ debts }: DebtsSummaryProps) {
   const t = useTranslations('debts');
   const format = useFormatter();
   const formatMoney = useFormatMoney();
-  const toUah = useToUah();
 
   const { uahAmounts, total, allocations } = useBreakdown(DEBT_CATEGORIES, debts, category =>
     t(`dialog.categories.${category}`)
   );
 
-  const monthlyPayments = sumAmounts(
-    debts
-      .filter(debt => debt.monthlyPayment != null)
-      .map(debt => toUah(fromMinorUnits(debt.monthlyPayment!), debt.currency))
-  );
-
-  const ratedDebts = debts
-    .map((debt, index) => ({ rate: debt.interestRate, uahAmount: uahAmounts[index] ?? 0 }))
-    .filter(debt => debt.rate != null && debt.uahAmount > 0);
-  const ratedTotal = ratedDebts.reduce((sum, debt) => sum + debt.uahAmount, 0);
-  const averageRate =
-    ratedTotal > 0
-      ? ratedDebts.reduce((sum, debt) => sum + (fromBasisPoints(debt.rate!) / 100) * debt.uahAmount, 0) / ratedTotal
-      : undefined;
+  const { monthlyPayments, averageRate } = useDebtStats(debts, uahAmounts);
 
   return (
     <SummaryCard label={t('summary.total')} total={total} allocations={allocations}>

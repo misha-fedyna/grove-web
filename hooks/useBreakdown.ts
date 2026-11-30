@@ -18,16 +18,16 @@ interface BreakdownItem<TCategory extends string> {
 
 export const useBreakdown = <TCategory extends string>(
   categories: BreakdownCategory<TCategory>[],
-  items: BreakdownItem<TCategory>[],
+  items: BreakdownItem<TCategory>[] | undefined,
   getLabel: (category: TCategory) => string
 ) => {
   const toUah = useToUah();
 
-  const uahAmounts = items.map(item => toUah(fromMinorUnits(item.balance), item.currency));
-  const total = sumAmounts(uahAmounts);
+  const uahAmounts = (items ?? []).map(item => toUah(fromMinorUnits(item.balance), item.currency));
+  const total = items ? sumAmounts(uahAmounts) : undefined;
   const allocations = buildAllocations(
     categories,
-    items.map((item, index) => ({ category: item.category, uahAmount: uahAmounts[index] ?? 0 })),
+    (items ?? []).map((item, index) => ({ category: item.category, uahAmount: uahAmounts[index] ?? 0 })),
     getLabel
   );
 

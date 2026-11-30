@@ -1,9 +1,9 @@
 {
   "logOut": "Log out",
   "greeting": {
-    "morning": "Good morning, {name} 👋",
-    "afternoon": "Good afternoon, {name} 👋",
-    "evening": "Good evening, {name} 👋"
+    "morning": "Good morning, {name}!",
+    "afternoon": "Good afternoon, {name}!",
+    "evening": "Good evening, {name}!"
   },
   "subtitle": "Your financial plan as of {date}",
   "welcome": {
@@ -31,6 +31,34 @@
       "title": "Debts",
       "empty": "Add loans, credit cards or a mortgage to see what you owe and your monthly payments.",
       "add": "Add debt"
+    }
+  },
+  "netWorth": {
+    "label": "Net worth",
+    "assets": "Assets",
+    "debts": "Debts",
+    "noDebts": "No debts added yet. Add them to see your real net worth."
+  },
+  "metrics": {
+    "debtRatio": {
+      "label": "Debt to assets",
+      "hint": "How much of what you own would go to paying off all your debts. Below 50% is generally considered healthy.",
+      "high": "High",
+      "healthy": "Healthy"
+    },
+    "payments": {
+      "label": "Monthly debt payments",
+      "count": "Across {count, plural, one {# debt} other {# debts}}",
+      "countWithRate": "Across {count, plural, one {# debt} other {# debts}}, average rate {rate}"
+    },
+    "liquid": {
+      "label": "Liquid assets",
+      "hint": "Cash, cards and savings you can use quickly, without selling property or investments.",
+      "months": "{count, plural, one {# month} other {# months}}",
+      "lessThanMonth": "Under 1 month",
+      "covers": "Covers about {count, plural, one {# month} other {# months}} of debt payments",
+      "coversLessThanMonth": "Covers less than a month of debt payments",
+      "noPayments": "Cash, cards and savings"
     }
   }
 }
