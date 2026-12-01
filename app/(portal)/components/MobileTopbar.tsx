@@ -1,6 +1,5 @@
 import GroveLogo from '@/components/GroveLogo';
-
-import UserAvatar from './UserAvatar';
+import UserAvatar from '@/components/UserAvatar';
 
 export default function MobileTopbar() {
   return (

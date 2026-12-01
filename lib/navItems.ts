@@ -31,7 +31,7 @@ export const navItems: NavItem[] = [
     inTabbar: true,
   },
   {
-    href: 'settings',
+    href: appPaths.settings,
     icon: Settings,
     labelKey: 'settings',
     separatorBefore: true,

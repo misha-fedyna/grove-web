@@ -2,10 +2,10 @@
 
 import { Skeleton } from '@/components/ui/skeleton';
 import { Typography } from '@/components/ui/typography';
+import UserAvatar from '@/components/UserAvatar';
 import { useMe } from '@/hooks/useMe';
 
 import LogoutButton from './LogoutButton';
-import UserAvatar from './UserAvatar';
 
 export default function UserCard() {
   const { data, isPending } = useMe();

@@ -9,6 +9,7 @@ export default getRequestConfig(async () => {
     overview: (await import(`../messages/${locale}/overview.json`)).default,
     assets: (await import(`../messages/${locale}/assets.json`)).default,
     debts: (await import(`../messages/${locale}/debts.json`)).default,
+    settings: (await import(`../messages/${locale}/settings.json`)).default,
   };
 
   return {

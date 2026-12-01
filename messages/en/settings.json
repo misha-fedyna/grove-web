@@ -1,0 +1,20 @@
+{
+  "header": {
+    "title": "Settings",
+    "subtitle": "Manage your profile and password"
+  },
+  "profileForm": {
+    "title": "Profile",
+    "subtitle": "Your name is shown in the greeting and the sidebar.",
+    "fields": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "emailHint": "Email can't be changed yet."
+    },
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "saved": "Profile updated",
+    "error": "Couldn't update your profile. Please try again."
+  }
+}
