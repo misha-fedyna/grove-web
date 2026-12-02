@@ -16,5 +16,19 @@
     "save": "Save changes",
     "saved": "Profile updated",
     "error": "Couldn't update your profile. Please try again."
+  },
+  "passwordForm": {
+    "title": "Password",
+    "subtitle": "Use at least 8 characters. You’ll stay logged in on this device.",
+    "fields": {
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password"
+    },
+    "update": "Update password",
+    "updated": "Password updated",
+    "error": "Couldn't update your password. Please try again.",
+    "errors": {
+      "same_password": "New password must be different from the current one"
+    }
   }
 }

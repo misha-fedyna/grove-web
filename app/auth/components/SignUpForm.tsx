@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
+import PasswordInput from '@/components/PasswordInput';
+import PasswordStrength from '@/components/PasswordStrength';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
@@ -15,8 +17,6 @@ import { appPaths } from '@/lib/routesConfig';
 import { createClient } from '@/lib/supabase/client';
 
 import AuthHeader from './AuthHeader';
-import PasswordInput from './PasswordInput';
-import PasswordStrength from './PasswordStrength';
 
 const signUpSchema = z.object({
   firstName: z.string().trim().min(1, 'required'),

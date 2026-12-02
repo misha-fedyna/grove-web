@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import PasswordInput from '@/components/PasswordInput';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
@@ -16,7 +17,6 @@ import { appPaths } from '@/lib/routesConfig';
 import { createClient } from '@/lib/supabase/client';
 
 import AuthHeader from './AuthHeader';
-import PasswordInput from './PasswordInput';
 
 const logInSchema = z.object({
   email: z.email('invalidEmail'),
