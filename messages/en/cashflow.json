@@ -1,0 +1,89 @@
+{
+  "header": {
+    "title": "Income & expenses",
+    "subtitle": "What came in and went out, month by month",
+    "addEntry": "Add entry"
+  },
+  "emptyState": {
+    "title": "No income or expenses yet",
+    "subtitle": "Add your salary and regular bills to see how much is left each month and where your money goes.",
+    "buttonText": "Add your first entry"
+  },
+  "monthEmpty": {
+    "title": "Nothing for {month} yet",
+    "subtitle": "Reuse {previous}'s {count, plural, one {# line} other {# lines}} and add amounts as the month goes, or start fresh.",
+    "copy": "Copy from {previous}",
+    "add": "Add entry",
+    "copyError": "Couldn't copy the lines. Please try again."
+  },
+  "monthSwitcher": {
+    "previous": "Previous month",
+    "next": "Next month"
+  },
+  "summary": {
+    "left": "Left in {month}",
+    "income": "Income",
+    "spending": "Spending",
+    "expenses": "Expenses",
+    "debtPayments": "Debt payments",
+    "leftOver": "Left over",
+    "deltaMore": "{amount} more than in {month}",
+    "deltaLess": "{amount} less than in {month}",
+    "deltaSame": "Same as in {month}"
+  },
+  "list": {
+    "income": "Income",
+    "expenses": "Expenses",
+    "records": "{count, plural, =0 {No records yet} one {# record} other {# records}}",
+    "debtPayments": "Debt payments",
+    "debtPaymentsMeta": "From Debts · {count, plural, one {# debt} other {# debts}} with a monthly payment"
+  },
+  "history": {
+    "spent": "Spent in {month}",
+    "received": "Received in {month}",
+    "amount": "Amount",
+    "date": "Date",
+    "add": "Add",
+    "title": "History",
+    "empty": "No records yet. Add the first amount above.",
+    "remove": "Remove record",
+    "edit": "Edit details",
+    "done": "Done",
+    "error": "Something went wrong. Please try again."
+  },
+  "dialog": {
+    "addTitle": "Add entry",
+    "editTitle": "Edit entry",
+    "addHint": "Create a line like Groceries, then add to it during the month.",
+    "editHint": "Change the name or category of this line.",
+    "add": "Add entry",
+    "save": "Save changes",
+    "error": "Something went wrong. Please try again.",
+    "fields": {
+      "category": "Category",
+      "name": "Name",
+      "incomePlaceholder": "e.g. Salary",
+      "expensePlaceholder": "e.g. Groceries",
+      "amount": "First amount",
+      "date": "Date"
+    },
+    "types": {
+      "INCOME": "Income",
+      "EXPENSE": "Expense"
+    },
+    "categories": {
+      "SALARY": "Salary",
+      "FREELANCE": "Freelance",
+      "RENTAL": "Rental",
+      "OTHER_INCOME": "Other",
+      "HOUSING": "Housing",
+      "FOOD": "Food",
+      "TRANSPORT": "Transport",
+      "UTILITIES": "Utilities",
+      "HEALTH": "Health",
+      "SHOPPING": "Shopping",
+      "LEISURE": "Leisure",
+      "OTHER_EXPENSE": "Other"
+    }
+  }
+}

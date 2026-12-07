@@ -56,7 +56,11 @@ export default function DebtDialog({ open, onClose, debt }: DebtDialogProps) {
   const tValidation = useTranslations('common.validation');
 
   const queryClient = useQueryClient();
-  const invalidateDebts = () => queryClient.invalidateQueries({ queryKey: [entities.debts] });
+  const invalidateDebts = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: [entities.debts] }),
+      queryClient.invalidateQueries({ queryKey: [entities.cashflow, 'debtPayments'] }),
+    ]);
 
   const {
     control,

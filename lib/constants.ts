@@ -3,6 +3,7 @@ export const ROUTES = {
   OVERVIEW: '/overview',
   ASSETS: '/assets',
   DEBTS: '/debts',
+  CASHFLOW: '/cashflow',
   SETTINGS: '/settings',
   AUTH: {
     ROOT: '/auth',

@@ -1,4 +1,4 @@
-import { CreditCard, LayoutDashboard, Settings } from 'lucide-react';
+import { ArrowLeftRight, CreditCard, LayoutDashboard, Settings } from 'lucide-react';
 import { LucideIcon, Wallet } from 'lucide-react';
 
 import { appPaths } from '@/lib/routesConfig';
@@ -29,6 +29,11 @@ export const navItems: NavItem[] = [
     icon: CreditCard,
     labelKey: 'debts',
     inTabbar: true,
+  },
+  {
+    href: appPaths.cashflow,
+    icon: ArrowLeftRight,
+    labelKey: 'cashflow',
   },
   {
     href: appPaths.settings,

@@ -5,12 +5,15 @@
     "weakPassword": "Password doesn't meet all the requirements",
     "passwordsMismatch": "Passwords don't match",
     "acceptTerms": "You need to accept the terms to continue",
-    "negativeAmount": "Amount can't be negative"
+    "negativeAmount": "Amount can't be negative",
+    "positiveAmount": "Amount must be greater than zero",
+    "dateOutsideMonth": "Pick a date in this month"
   },
   "navigation": {
     "overview": "Overview",
     "assets": "Assets",
     "debts": "Debts",
+    "cashflow": "Income & expenses",
     "settings": "Settings",
     "more": "More",
     "mobileNav": "Main navigation"

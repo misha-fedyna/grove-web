@@ -3,4 +3,5 @@ export const entities = {
   rate: 'RATE',
   assets: 'ASSETS',
   debts: 'DEBTS',
+  cashflow: 'CASHFLOW',
 };
